@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page_bg">#12181B</color>
+    <color name="surface">#1E272C</color>
+    <color name="surface_stroke">#2C383E</color>
+    <color name="on_surface">#ECEFF1</color>
+    <color name="on_surface_muted">#9AA7AE</color>
+    <color name="divider">#2C383E</color>
+</resources>

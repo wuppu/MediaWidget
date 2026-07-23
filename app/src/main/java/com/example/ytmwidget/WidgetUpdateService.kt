@@ -1,0 +1,387 @@
+package com.example.ytmwidget
+
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.media.MediaMetadata
+import android.media.session.PlaybackState
+import android.os.Bundle
+import android.os.SystemClock
+import android.support.v4.media.session.MediaControllerCompat
+import android.support.v4.media.session.PlaybackStateCompat
+import android.util.SizeF
+import android.view.View
+import android.widget.RemoteViews
+
+enum class WidgetSize { COMPACT, MEDIUM, FULL }
+
+object WidgetUpdateService {
+
+    const val ACTION_PLAY_PAUSE = "com.example.ytmwidget.PLAY_PAUSE"
+    const val ACTION_NEXT = "com.example.ytmwidget.NEXT"
+    const val ACTION_PREV = "com.example.ytmwidget.PREV"
+    const val ACTION_SHUFFLE = "com.example.ytmwidget.SHUFFLE"
+    const val ACTION_OPEN_SEEK = "com.example.ytmwidget.OPEN_SEEK"
+
+    // 박스 배경(앨범아트 없을 때/스크림 바탕) 색
+    private val BOX_COLOR = 0xFF1E1E1E.toInt()
+
+    // 박스 가로:세로 비율 (1200:525)
+    private const val BOX_ASPECT = 1200f / 525f
+
+    // 처리된 박스 비트맵 캐시: 1초 간격 진행바 갱신마다 비트맵을 다시 만들지 않도록 함
+    private var cachedArtKey: String? = null
+    private var cachedArtBitmap: Bitmap? = null
+
+    fun updateAll(context: Context) {
+        val manager = AppWidgetManager.getInstance(context)
+        val ids = manager.getAppWidgetIds(
+            ComponentName(context, MediaWidgetProvider::class.java)
+        )
+        ids.forEach { updateWidget(context, it) }
+    }
+
+    fun updateWidget(context: Context, appWidgetId: Int) {
+        val manager = AppWidgetManager.getInstance(context)
+        val options: Bundle = manager.getAppWidgetOptions(appWidgetId)
+
+        val size = resolveSize(context, appWidgetId, options)
+        val heightDp = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+        val views = build(context, appWidgetId, size, heightDp)
+
+        manager.updateAppWidget(appWidgetId, views)
+    }
+
+    fun resolveSize(context: Context, appWidgetId: Int, options: Bundle): WidgetSize {
+        when (WidgetPrefs.forcedSize(context, appWidgetId)) {
+            WidgetPrefs.SIZE_COMPACT -> return WidgetSize.COMPACT
+            WidgetPrefs.SIZE_MEDIUM -> return WidgetSize.MEDIUM
+            WidgetPrefs.SIZE_FULL -> return WidgetSize.FULL
+        }
+
+        val h = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+        val w = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+
+        return when {
+            h == 0 && w == 0 -> WidgetSize.FULL
+            h < 70 || w < 180 -> WidgetSize.COMPACT
+            h < 110 -> WidgetSize.MEDIUM
+            else -> WidgetSize.FULL
+        }
+    }
+
+    private fun layoutFor(size: WidgetSize) = when (size) {
+        WidgetSize.COMPACT -> R.layout.widget_compact
+        WidgetSize.MEDIUM -> R.layout.widget_medium
+        WidgetSize.FULL -> R.layout.widget_full
+    }
+
+    // 이 높이(dp) 미만이면 FULL이라도 진행바를 숨기고 컨트롤만 남김 (예: 4x1)
+    private const val PROGRESS_MIN_HEIGHT_DP = 150
+
+    private fun build(
+        context: Context,
+        appWidgetId: Int,
+        size: WidgetSize,
+        heightDp: Int
+    ): RemoteViews {
+        val views = RemoteViews(context.packageName, layoutFor(size))
+        val controller = MediaControllerHolder.get()
+        val metadata = controller?.metadata
+        val state = controller?.playbackState
+
+        val showProgress = size == WidgetSize.FULL &&
+            (heightDp == 0 || heightDp >= PROGRESS_MIN_HEIGHT_DP)
+
+        applyBackground(context, views, appWidgetId, metadata)
+        bindMetadata(context, views, size, metadata, state, controller, showProgress)
+        bindActions(context, views, appWidgetId, size)
+
+        return views
+    }
+
+    private fun applyBackground(
+        context: Context,
+        views: RemoteViews,
+        appWidgetId: Int,
+        metadata: MediaMetadata?
+    ) {
+        val scrim = WidgetPrefs.scrimOpacity(context, appWidgetId)
+        val widgetOpacity = WidgetPrefs.artOpacity(context, appWidgetId) // 위젯(배경) 투명도로 사용
+        val showArt = WidgetPrefs.showArt(context, appWidgetId)
+
+        // 스크림은 합성 비트맵에 포함되므로 별도 오버레이는 투명 처리
+        views.setInt(R.id.v_scrim, "setBackgroundColor", Color.TRANSPARENT)
+
+        val art: Bitmap? = if (showArt) {
+            metadata?.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART)
+                ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
+        } else null
+
+        val scrimAlpha = scrim.coerceIn(0, 100) * 255 / 100
+        // 정사각형 앨범아트는 기존대로(zoom 없음), 좌우로 긴 이미지(유튜브 썸네일 등)만 확대
+        val zoom = if (art != null && art.width.toFloat() / art.height > 1.2f) 1.6f else 1f
+
+        // 원본 앨범아트 가로 해상도를 그대로 사용(메모리 안전 위해 800~1440로 제한) → 화질 손실 최소화
+        val targetW = (art?.width ?: 1200).coerceIn(800, 1440)
+        val targetH = (targetW / BOX_ASPECT).toInt()
+        val cornerPx = targetW * 0.0625f
+
+        val key = "${System.identityHashCode(art)}_${scrim}_${widgetOpacity}_$showArt"
+        val processed = cachedArtBitmap?.takeIf { key == cachedArtKey } ?: run {
+            // 박스(어두운 배경+앨범아트+스크림)를 합성하고 전체에 위젯 투명도 적용 → 배경만 투명, 글자/버튼은 위에 별도로 그려져 선명
+            val result = BitmapUtils.composeBox(
+                art = art,
+                targetW = targetW,
+                targetH = targetH,
+                boxColor = BOX_COLOR,
+                scrimAlpha255 = scrimAlpha,
+                zoom = zoom,
+                cornerRadiusPx = cornerPx,
+                overallAlphaPercent = widgetOpacity
+            )
+            cachedArtKey = key
+            cachedArtBitmap = result
+            result
+        }
+
+        views.setViewVisibility(R.id.iv_album_art, View.VISIBLE)
+        views.setImageViewBitmap(R.id.iv_album_art, processed)
+    }
+
+    private fun bindMetadata(
+        context: Context,
+        views: RemoteViews,
+        size: WidgetSize,
+        metadata: MediaMetadata?,
+        state: PlaybackState?,
+        controller: android.media.session.MediaController?,
+        showProgress: Boolean
+    ) {
+        val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+            ?: context.getString(R.string.nothing_playing)
+        val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
+            ?: metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)
+            ?: ""
+
+        views.setTextViewText(R.id.tv_title, title)
+
+        if (size != WidgetSize.COMPACT) {
+            views.setTextViewText(R.id.tv_artist, artist)
+            views.setViewVisibility(
+                R.id.tv_artist,
+                if (artist.isBlank()) View.GONE else View.VISIBLE
+            )
+        }
+
+        val isPlaying = state?.state == PlaybackState.STATE_PLAYING
+        views.setImageViewResource(
+            R.id.btn_play_pause,
+            if (isPlaying) R.drawable.ic_pause else R.drawable.ic_play
+        )
+        views.setContentDescription(
+            R.id.btn_play_pause,
+            context.getString(if (isPlaying) R.string.pause else R.string.play)
+        )
+
+        if (size == WidgetSize.FULL) {
+            // 박스 상단에 현재 오디오 출력 장치 표시
+            val device = outputDeviceName(context)
+            if (!device.isNullOrBlank()) {
+                views.setTextViewText(R.id.tv_album, device)
+                views.setViewVisibility(R.id.tv_album, View.VISIBLE)
+            } else {
+                views.setViewVisibility(R.id.tv_album, View.GONE)
+            }
+
+            if (!showProgress) {
+                // 4x1 등 낮은 높이: 진행바+시간과 컨트롤러를 모두 숨김
+                views.setViewVisibility(R.id.pb_progress_touch, View.GONE)
+                views.setViewVisibility(R.id.ll_controls, View.GONE)
+            } else {
+                views.setViewVisibility(R.id.pb_progress_touch, View.VISIBLE)
+                views.setViewVisibility(R.id.ll_controls, View.VISIBLE)
+
+                val duration = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
+                val position = estimatedPosition(state)
+
+                if (duration > 0) {
+                    val progress = ((position.coerceIn(0, duration) * 1000) / duration).toInt()
+                    views.setProgressBar(R.id.pb_progress, 1000, progress, false)
+                } else {
+                    views.setProgressBar(R.id.pb_progress, 1000, 0, false)
+                }
+
+                views.setTextViewText(R.id.tv_position, formatTime(position))
+                views.setTextViewText(R.id.tv_duration, formatTime(duration))
+            }
+        }
+
+        if (size == WidgetSize.MEDIUM) {
+            val shuffleOn = try {
+                val token = controller?.sessionToken
+                if (token != null) {
+                    val compat = MediaControllerCompat(
+                        context,
+                        android.support.v4.media.session.MediaSessionCompat.Token.fromToken(token)
+                    )
+                    compat.shuffleMode != PlaybackStateCompat.SHUFFLE_MODE_NONE
+                } else false
+            } catch (e: Exception) {
+                false
+            }
+
+            views.setViewVisibility(
+                R.id.v_shuffle_dot,
+                if (shuffleOn) View.VISIBLE else View.INVISIBLE
+            )
+        }
+    }
+
+    private fun estimatedPosition(state: PlaybackState?): Long {
+        if (state == null) return 0L
+        if (state.state != PlaybackState.STATE_PLAYING) return state.position
+
+        val elapsed = SystemClock.elapsedRealtime() - state.lastPositionUpdateTime
+        return state.position + (elapsed * state.playbackSpeed).toLong()
+    }
+
+    private fun bindActions(
+        context: Context,
+        views: RemoteViews,
+        appWidgetId: Int,
+        size: WidgetSize
+    ) {
+        views.setOnClickPendingIntent(
+            R.id.btn_play_pause,
+            actionIntent(context, ACTION_PLAY_PAUSE, appWidgetId)
+        )
+
+        if (size != WidgetSize.COMPACT) {
+            views.setOnClickPendingIntent(
+                R.id.btn_prev,
+                actionIntent(context, ACTION_PREV, appWidgetId)
+            )
+            views.setOnClickPendingIntent(
+                R.id.btn_next,
+                actionIntent(context, ACTION_NEXT, appWidgetId)
+            )
+        }
+
+        if (size == WidgetSize.MEDIUM) {
+            views.setOnClickPendingIntent(
+                R.id.btn_shuffle,
+                actionIntent(context, ACTION_SHUFFLE, appWidgetId)
+            )
+        }
+
+        if (size == WidgetSize.FULL) {
+            val seekIntent = Intent(context, SeekActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            views.setOnClickPendingIntent(
+                R.id.pb_progress_touch,
+                PendingIntent.getActivity(
+                    context,
+                    ACTION_OPEN_SEEK.hashCode() + appWidgetId,
+                    seekIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+                )
+            )
+        }
+
+        // 버튼/진행바를 제외한 위젯 영역을 누르면 현재 재생 중인 미디어 앱 실행
+        val pm = context.packageManager
+        val currentPkg = MediaControllerHolder.get()?.packageName
+        val openApp = (currentPkg?.let { pm.getLaunchIntentForPackage(it) })
+            ?: pm.getLaunchIntentForPackage(MediaNotificationListener.YT_MUSIC_PACKAGE)
+            ?: Intent(context, MainActivity::class.java)
+
+        val openPi = PendingIntent.getActivity(
+            context,
+            appWidgetId,
+            openApp,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        // 제목(모든 크기)과 박스 전체(FULL)에 앱 실행 클릭 부여.
+        // 버튼/진행바는 각자의 클릭이 우선 적용됨.
+        views.setOnClickPendingIntent(R.id.tv_title, openPi)
+        if (size == WidgetSize.FULL) {
+            views.setOnClickPendingIntent(R.id.box_root, openPi)
+        }
+    }
+
+    private fun actionIntent(context: Context, action: String, appWidgetId: Int): PendingIntent {
+        val intent = Intent(context, MediaWidgetProvider::class.java).apply {
+            this.action = action
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+        }
+        return PendingIntent.getBroadcast(
+            context,
+            action.hashCode() + appWidgetId,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    /** 현재 미디어가 나가는 오디오 출력 장치 이름(가능하면 실제 기기명, 아니면 종류 라벨). */
+    private fun outputDeviceName(context: Context): String? {
+        return try {
+            val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+            val outputs = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+
+            // 우선순위: 블루투스 > 유선 헤드셋 > USB (없으면 내장 스피커)
+            val priority = intArrayOf(
+                AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+                AudioDeviceInfo.TYPE_BLE_HEADSET,
+                AudioDeviceInfo.TYPE_BLE_SPEAKER,
+                AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+                AudioDeviceInfo.TYPE_WIRED_HEADSET,
+                AudioDeviceInfo.TYPE_USB_HEADSET,
+                AudioDeviceInfo.TYPE_USB_DEVICE
+            )
+
+            var chosen: AudioDeviceInfo? = null
+            for (type in priority) {
+                chosen = outputs.firstOrNull { it.type == type }
+                if (chosen != null) break
+            }
+
+            if (chosen == null) {
+                return context.getString(R.string.output_phone_speaker)
+            }
+
+            val name = chosen.productName?.toString()?.trim()
+            if (!name.isNullOrBlank()) name else labelForDeviceType(context, chosen.type)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun labelForDeviceType(context: Context, type: Int): String = when (type) {
+        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP,
+        AudioDeviceInfo.TYPE_BLE_HEADSET,
+        AudioDeviceInfo.TYPE_BLE_SPEAKER -> context.getString(R.string.output_bluetooth)
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_WIRED_HEADSET -> context.getString(R.string.output_wired)
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_USB_DEVICE -> context.getString(R.string.output_usb)
+        else -> context.getString(R.string.output_phone_speaker)
+    }
+
+    fun formatTime(ms: Long): String {
+        if (ms <= 0) return "0:00"
+        val total = ms / 1000
+        val h = total / 3600
+        val m = (total % 3600) / 60
+        val s = total % 60
+        return if (h > 0) String.format(java.util.Locale.US, "%d:%02d:%02d", h, m, s)
+        else String.format(java.util.Locale.US, "%d:%02d", m, s)
+    }
+}
