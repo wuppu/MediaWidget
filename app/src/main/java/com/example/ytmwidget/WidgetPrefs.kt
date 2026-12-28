@@ -39,12 +39,27 @@ object WidgetPrefs {
     fun forcedSize(context: Context, id: Int): String =
         prefs(context).getString("size_$id", SIZE_AUTO) ?: SIZE_AUTO
 
+    data class Waves(val enabled:Boolean=true, val autoColor:Boolean=true, val height:Int=100,
+                     val opacity:Int=98, val speed:Int=1, val hidePaused:Boolean=true, val saver:Boolean=true)
+
+    fun waves(c:Context,id:Int): Waves = with(prefs(c)) {
+        Waves(getBoolean("enabled_$id",true),getBoolean("color_$id",true),
+            getInt("height_$id",100),getInt("opacity_$id",98),getInt("speed_$id",1),
+            getBoolean("hide_$id",true),getBoolean("saver_$id",true))
+    }
+    fun store(c:Context,id:Int,v:Waves) {
+        prefs(c).edit().putBoolean("enabled_$id",v.enabled).putBoolean("color_$id",v.autoColor)
+            .putInt("height_$id",v.height).putInt("opacity_$id",v.opacity).putInt("speed_$id",v.speed)
+            .putBoolean("hide_$id",v.hidePaused).putBoolean("saver_$id",v.saver).apply()
+    }
     fun clear(context: Context, id: Int) {
         prefs(context).edit()
             .remove("scrim_$id")
             .remove("art_alpha_$id")
             .remove("show_art_$id")
             .remove("size_$id")
+            .remove("enabled_$id").remove("color_$id").remove("height_$id")
+            .remove("opacity_$id").remove("speed_$id").remove("hide_$id").remove("saver_$id")
             .apply()
     }
 }

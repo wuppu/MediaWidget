@@ -47,11 +47,10 @@
                 android:shadowDy="1"
                 android:shadowRadius="4" />
 
+            <FrameLayout android:id="@+id/tv_title" android:layoutDirection="ltr"
+            android:clipChildren="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
             <TextView
-                android:id="@+id/tv_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:id="@+id/title_fixed" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textColor="#FFFFFF"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -61,6 +60,8 @@
                 android:shadowDx="0"
                 android:shadowDy="1"
                 android:shadowRadius="4" />
+            <include layout="@layout/title_tracks" />
+        </FrameLayout>
 
             <TextView
                 android:id="@+id/tv_artist"
@@ -77,10 +78,10 @@
                 android:shadowRadius="4" />
 
             <FrameLayout
-                android:id="@+id/pb_progress_touch"
+                android:id="@+id/pb_progress_touch" android:contentDescription="미디어 앱 열기"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="26dp"
+                android:layout_marginTop="10dp"
                 android:paddingTop="3dp"
                 android:paddingBottom="1dp">
 
@@ -89,13 +90,19 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <ProgressBar
-                        android:id="@+id/pb_progress"
-                        style="?android:attr/progressBarStyleHorizontal"
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="6dp"
-                        android:max="1000"
-                        android:progressDrawable="@drawable/progress_bar" />
+                        android:layout_height="16dp"
+                        android:importantForAccessibility="noHideDescendants">
+                        <FrameLayout android:id="@+id/wave_host" android:layout_width="match_parent" android:layout_height="match_parent"/>
+                        <ImageView
+                            android:id="@+id/wave_fade"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="fitXY" />
+                    </FrameLayout>
+
+                    <ImageView android:id="@+id/pb_progress" android:layout_width="match_parent" android:layout_height="6dp" android:scaleType="fitXY" android:src="@drawable/progress_bar" />
 
                     <LinearLayout
                         android:layout_width="match_parent"

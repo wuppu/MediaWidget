@@ -14,7 +14,9 @@ class MediaNotificationListener : NotificationListenerService() {
 
     companion object {
         const val YT_MUSIC_PACKAGE = "com.google.android.apps.youtube.music"
-        private const val TICK_MS = 1000L
+        private var active: MediaNotificationListener? = null
+        fun refreshSchedule() { active?.scheduleTick() }
+        private const val TICK_MS = 100L
     }
 
     private lateinit var sessionManager: MediaSessionManager
@@ -27,6 +29,7 @@ class MediaNotificationListener : NotificationListenerService() {
     private val callback = object : MediaController.Callback() {
         override fun onMetadataChanged(metadata: MediaMetadata?) {
             pushUpdate()
+            scheduleTick()
         }
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
@@ -39,12 +42,23 @@ class MediaNotificationListener : NotificationListenerService() {
         }
     }
 
+    private val power by lazy { getSystemService(android.os.PowerManager::class.java) }
+    private var listening = false
+    private val display = object : android.content.BroadcastReceiver() {
+        override fun onReceive(c: Context, i: android.content.Intent) {
+            handler.removeCallbacks(ticker)
+            if (i.action != android.content.Intent.ACTION_SCREEN_OFF) {
+                pushUpdate()
+                scheduleTick()
+            }
+        }
+    }
     private val ticker = object : Runnable {
         override fun run() {
             val playing = controller?.playbackState?.state == PlaybackState.STATE_PLAYING
-            if (playing) {
-                WidgetUpdateService.updateAll(applicationContext)
-                handler.postDelayed(this, TICK_MS)
+            if (playing && power.isInteractive) {
+                val next=WidgetUpdateService.tick(applicationContext)
+                if(next>0) handler.postDelayed(this,next)
             }
         }
     }
@@ -56,6 +70,15 @@ class MediaNotificationListener : NotificationListenerService() {
 
     override fun onListenerConnected() {
         super.onListenerConnected()
+        active = this
+        if (!listening) {
+            val filter = android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_ON)
+            filter.addAction(android.content.Intent.ACTION_SCREEN_OFF)
+            filter.addAction(android.os.PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
+            if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(display,filter,Context.RECEIVER_NOT_EXPORTED)
+            else registerReceiver(display,filter)
+            listening = true
+        }
         sessionManager = getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
         component = ComponentName(this, MediaNotificationListener::class.java)
 
@@ -64,11 +87,14 @@ class MediaNotificationListener : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        if (active === this) active = null
+        if (listening) { unregisterReceiver(display); listening = false }
         handler.removeCallbacks(ticker)
         boundControllers.forEach { it.unregisterCallback(callback) }
         boundControllers = emptyList()
         controller = null
         MediaControllerHolder.set(null)
+        WidgetUpdateService.updateAll(applicationContext)
         if (this::sessionManager.isInitialized) {
             sessionManager.removeOnActiveSessionsChangedListener(sessionsListener)
         }
@@ -110,12 +136,22 @@ class MediaNotificationListener : NotificationListenerService() {
 
     private fun scheduleTick() {
         handler.removeCallbacks(ticker)
-        if (controller?.playbackState?.state == PlaybackState.STATE_PLAYING) {
+        if (power.isInteractive && controller?.playbackState?.state == PlaybackState.STATE_PLAYING) {
             handler.postDelayed(ticker, TICK_MS)
         }
     }
 
+    override fun onDestroy() {
+        if (active === this) active = null
+        handler.removeCallbacks(ticker)
+        if (listening) { unregisterReceiver(display); listening = false }
+        boundControllers.forEach { it.unregisterCallback(callback) }
+        if (this::sessionManager.isInitialized) sessionManager.removeOnActiveSessionsChangedListener(sessionsListener)
+        super.onDestroy()
+    }
+
     private fun pushUpdate() {
+        if (!power.isInteractive) return
         WidgetUpdateService.updateAll(applicationContext)
     }
 }

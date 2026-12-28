@@ -26,20 +26,21 @@
         android:paddingStart="12dp"
         android:paddingEnd="8dp">
 
-        <TextView
-            android:id="@+id/tv_title"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+        <FrameLayout android:id="@+id/tv_title" android:layoutDirection="ltr"
+            android:clipChildren="true" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView
+            android:id="@+id/title_fixed" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textColor="#FFFFFF"
             android:textSize="13sp"
             android:textStyle="bold"
-            android:maxLines="2"
+            android:maxLines="1"
             android:ellipsize="end"
             android:shadowColor="#99000000"
             android:shadowDx="0"
             android:shadowDy="1"
             android:shadowRadius="3" />
+            <include layout="@layout/title_tracks" />
+        </FrameLayout>
 
         <ImageView
             android:id="@+id/btn_play_pause"

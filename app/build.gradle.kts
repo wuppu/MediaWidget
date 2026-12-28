@@ -11,11 +11,17 @@ android {
         applicationId = "com.example.ytmwidget"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 12
+        versionName = "1.9"
     }
 
     buildTypes {
+        create("standalone") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".wave"
+            isDebuggable = false
+            matchingFallbacks += "debug"
+        }
         release {
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("debug")

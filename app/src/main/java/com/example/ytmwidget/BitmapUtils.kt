@@ -11,6 +11,17 @@ import android.graphics.RectF
 import android.graphics.Shader
 
 object BitmapUtils {
+    private var original: Bitmap? = null
+    private var copy: Bitmap? = null
+    fun software(art:Bitmap?):Bitmap? {
+        if (art == null || art.isRecycled) return null
+        if (art.config != Bitmap.Config.HARDWARE) return art
+        if (original !== art) {
+            copy = runCatching { art.copy(Bitmap.Config.ARGB_8888,false) }.getOrNull()
+            original = art
+        }
+        return copy
+    }
 
     fun centerCrop(src: Bitmap, targetW: Int, targetH: Int, zoom: Float = 1f): Bitmap {
         if (targetW <= 0 || targetH <= 0) return src
@@ -86,7 +97,7 @@ object BitmapUtils {
 
             val vignette = RadialGradient(
                 cx, cy, radius,
-                intArrayOf(0x00000000, 0x00000000, 0x54000000.toInt()),
+                intArrayOf(0x00000000, 0x00000000, 0x54000000),
                 floatArrayOf(0f, 0.55f, 1f),
                 Shader.TileMode.CLAMP
             )

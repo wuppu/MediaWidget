@@ -18,6 +18,7 @@ class MediaWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray
     ) {
         appWidgetIds.forEach { WidgetUpdateService.updateWidget(context, it) }
+        MediaNotificationListener.refreshSchedule()
     }
 
     override fun onAppWidgetOptionsChanged(
@@ -27,10 +28,11 @@ class MediaWidgetProvider : AppWidgetProvider() {
         newOptions: Bundle
     ) {
         WidgetUpdateService.updateWidget(context, appWidgetId)
+        MediaNotificationListener.refreshSchedule()
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
-        appWidgetIds.forEach { WidgetPrefs.clear(context, it) }
+        appWidgetIds.forEach { WidgetUpdateService.forget(it); WidgetPrefs.clear(context, it) }
     }
 
     override fun onReceive(context: Context, intent: Intent) {

@@ -1,0 +1,290 @@
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@+id/title_loop_24" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_24"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_24" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_24" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_30" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_30"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_30" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_30" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_36" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_36"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_36" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_36" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_43" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_43"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_43" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_43" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_51" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_51"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_51" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_51" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_61" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_61"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_61" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_61" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_73" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_73"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_73" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_73" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_88" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_88"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_88" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_88" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_106" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_106"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_106" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_106" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_128" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_128"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_128" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_128" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_154" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_154"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_154" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_154" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_185" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_185"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_185" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_185" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_224" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_224"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_224" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_224" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_270" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_270"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_270" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_270" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_325" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_325"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_325" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_325" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_395" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_395"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_395" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_395" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_480" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_480"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_480" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_480" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/title_loop_580" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layoutAnimation="@anim/title_start_580"
+        android:clipChildren="true" android:importantForAccessibility="noHideDescendants" android:visibility="gone">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="left|center_vertical" android:layout_marginRight="-32000dp"
+            android:orientation="horizontal" android:layoutDirection="ltr">
+            <TextView android:id="@+id/title_strip_580" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+            <TextView android:id="@+id/title_next_580" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:singleLine="true" android:textDirection="ltr"
+                android:textColor="#FFFFFF" android:textStyle="bold" android:gravity="left|center_vertical"
+                android:shadowColor="#B3000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3"/>
+        </LinearLayout>
+    </FrameLayout>
+</merge>
